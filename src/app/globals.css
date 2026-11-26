@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3f5f7;
+  --paper-2: #e8ecf0;
+  --ink: #14181e;
+  --ink-muted: #5a6570;
+  --steel: #1f4e5f;
+  --steel-deep: #163944;
+  --signal: #c47a2c;
+  --line: rgba(20, 24, 30, 0.12);
+  --glow: rgba(31, 78, 95, 0.08);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-steel: var(--steel);
+  --color-steel-deep: var(--steel-deep);
+  --color-signal: var(--signal);
+  --color-line: var(--line);
+  --font-sans: var(--font-plex-sans);
+  --font-display: var(--font-syne);
+  --font-mono: var(--font-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 10% -10%, rgba(31, 78, 95, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 95% 5%, rgba(196, 122, 44, 0.1), transparent 50%),
+    linear-gradient(180deg, #f7f8fa 0%, var(--paper) 40%, #eef1f4 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(20, 24, 30, 0.035) 31px,
+      rgba(20, 24, 30, 0.035) 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 31px,
+      rgba(20, 24, 30, 0.035) 31px,
+      rgba(20, 24, 30, 0.035) 32px
+    );
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(31, 78, 95, 0.22);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.55s ease-out both;
+}
+
+.animate-sweep {
+  transform-origin: left;
+  animation: sweep 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
